@@ -201,6 +201,27 @@
             text-decoration: none;
         }
 
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1100;
+            max-width: calc(100% - 40px);
+            padding: 14px 20px;
+            border-radius: 8px;
+            background: #173d2b;
+            color: white;
+            box-shadow: 0 4px 14px #0004;
+        }
+
+        .toast-error {
+            background: #8b2525;
+        }
+
+        .toast[hidden] {
+            display: none;
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             nav {
@@ -277,30 +298,34 @@
                 <th>Match</th>
                 <th>Teams</th>
                 <th>Venue</th>
+                <th>Action</th>
             </tr>
 
             <tr>
                 <td>Match 1</td>
                 <td>CSK vs MI</td>
                 <td>Chennai</td>
+                <td><a class="btn" href="#booking">Book</a></td>
             </tr>
 
             <tr>
                 <td>Match 2</td>
                 <td>RCB vs KKR</td>
                 <td>Bengaluru</td>
+                <td><a class="btn" href="#booking">Book</a></td>
             </tr>
 
             <tr>
                 <td>Match 3</td>
                 <td>MI vs RCB</td>
                 <td>Mumbai</td>
+                <td><a class="btn" href="#booking">Book</a></td>
             </tr>
         </table>
     </section>
 
     <!-- Ticket Booking Form -->
-    <section id="booking">
+    <section id="booking" tabindex="-1">
         <h2>Book Your Tickets</h2>
 
         <form>
@@ -331,5 +356,6 @@
         <p>Contact: <a href="mailto:support@ipltickets.com">support@ipltickets.com</a></p>
     </footer>
 
+    <script src="app.js" defer></script>
 </body>
 </html>

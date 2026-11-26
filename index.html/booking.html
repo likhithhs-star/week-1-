@@ -74,6 +74,27 @@
             text-align: center;
         }
 
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1100;
+            max-width: calc(100% - 40px);
+            padding: 14px 20px;
+            border-radius: 8px;
+            background: #173d2b;
+            color: white;
+            box-shadow: 0 4px 14px #0004;
+        }
+
+        .toast-error {
+            background: #8b2525;
+        }
+
+        .toast[hidden] {
+            display: none;
+        }
+
         @media (max-width: 480px) {
             form {
                 padding: 22px 18px;
@@ -95,7 +116,7 @@
         <h1>Book Your IPL Tickets</h1>
         <p class="intro">Enter your details and choose your match and seats.</p>
 
-        <form action="#" method="get">
+        <form>
             <label for="name">Full name</label>
             <input
                 type="text"
@@ -177,5 +198,6 @@
 
         <a class="back-link" href="index.html">Back to the IPL home page</a>
     </main>
+    <script src="app.js" defer></script>
 </body>
 </html>
