@@ -49,3 +49,59 @@ document.querySelectorAll('form').forEach((form) => {
         showToast('Your details are valid. This demo does not submit a real booking.');
     });
 });
+
+const bookingForm = document.querySelector('#booking-form');
+const bookingSummary = document.querySelector('#booking-summary');
+
+if (bookingForm && bookingSummary) {
+    const matchSelect = bookingForm.querySelector('#match');
+    const standSelect = bookingForm.querySelector('#stand');
+    const ticketInput = bookingForm.querySelector('#tickets');
+    const summaryMatch = bookingSummary.querySelector('#summary-match');
+    const summaryStand = bookingSummary.querySelector('#summary-stand');
+    const summaryQuantity = bookingSummary.querySelector('#summary-quantity');
+    const summaryUnitPrice = bookingSummary.querySelector('#summary-unit-price');
+    const summaryTotal = bookingSummary.querySelector('#summary-total');
+    const currency = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0
+    });
+
+    function updateBookingSummary(showConfirmation = false) {
+        const selectedMatch = matchSelect.selectedOptions[0];
+        const selectedStand = standSelect.selectedOptions[0];
+        const quantity = Number(ticketInput.value);
+        const hasMatch = Boolean(matchSelect.value);
+        const hasStand = Boolean(standSelect.value);
+        const validQuantity = ticketInput.value !== ''
+            && Number.isInteger(quantity)
+            && quantity >= Number(ticketInput.min)
+            && quantity <= Number(ticketInput.max);
+        const unitPrice = Number(selectedStand.dataset.price);
+
+        summaryMatch.textContent = hasMatch ? selectedMatch.textContent.trim() : 'Not selected';
+        summaryStand.textContent = hasStand ? selectedStand.textContent.trim() : 'Not selected';
+        summaryQuantity.textContent = validQuantity ? String(quantity) : '—';
+        summaryUnitPrice.textContent = hasStand && unitPrice > 0
+            ? currency.format(unitPrice)
+            : '—';
+        summaryTotal.textContent = hasStand && validQuantity && unitPrice > 0
+            ? currency.format(unitPrice * quantity)
+            : '—';
+
+        if (showConfirmation) {
+            showToast('Booking summary updated.');
+        }
+    }
+
+    matchSelect.addEventListener('change', () => updateBookingSummary(true));
+    standSelect.addEventListener('change', () => updateBookingSummary(true));
+    ticketInput.addEventListener('input', () => updateBookingSummary());
+    ticketInput.addEventListener('change', () => updateBookingSummary(true));
+    bookingForm.addEventListener('reset', () => {
+        window.setTimeout(() => updateBookingSummary(), 0);
+    });
+
+    updateBookingSummary();
+}

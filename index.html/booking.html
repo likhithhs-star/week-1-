@@ -95,6 +95,39 @@
             display: none;
         }
 
+        .booking-summary {
+            max-width: 600px;
+            margin: 25px auto;
+            padding: 24px 30px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 12px #0002;
+        }
+
+        .booking-summary h2 {
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .booking-summary dl {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px 16px;
+        }
+
+        .booking-summary dd {
+            margin: 0;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .booking-summary .summary-total {
+            padding-top: 8px;
+            border-top: 1px solid #ddd;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
         @media (max-width: 480px) {
             form {
                 padding: 22px 18px;
@@ -116,7 +149,7 @@
         <h1>Book Your IPL Tickets</h1>
         <p class="intro">Enter your details and choose your match and seats.</p>
 
-        <form>
+        <form id="booking-form">
             <label for="name">Full name</label>
             <input
                 type="text"
@@ -163,9 +196,9 @@
             <label for="stand">Stand category</label>
             <select id="stand" name="stand" required>
                 <option value="" selected disabled>Choose a stand</option>
-                <option value="general">General</option>
-                <option value="premium">Premium</option>
-                <option value="vip">VIP</option>
+                <option value="general" data-price="1200">General — ₹1,200 per ticket</option>
+                <option value="premium" data-price="3000">Premium — ₹3,000 per ticket</option>
+                <option value="vip" data-price="6500">VIP — ₹6,500 per ticket</option>
             </select>
 
             <label for="tickets">Number of tickets</label>
@@ -195,6 +228,22 @@
                 <button type="reset">Reset Form</button>
             </div>
         </form>
+
+        <aside class="booking-summary" id="booking-summary" aria-live="polite" aria-atomic="true">
+            <h2>Booking Summary</h2>
+            <dl>
+                <dt>Match</dt>
+                <dd id="summary-match">Not selected</dd>
+                <dt>Stand</dt>
+                <dd id="summary-stand">Not selected</dd>
+                <dt>Tickets</dt>
+                <dd id="summary-quantity">—</dd>
+                <dt>Price per ticket</dt>
+                <dd id="summary-unit-price">—</dd>
+                <dt class="summary-total">Total</dt>
+                <dd class="summary-total" id="summary-total">—</dd>
+            </dl>
+        </aside>
 
         <a class="back-link" href="index.html">Back to the IPL home page</a>
     </main>
