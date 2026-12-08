@@ -21,6 +21,73 @@ function showToast(message, type = 'success') {
     }, 3500);
 }
 
+const navigationToggle = document.querySelector('.nav-toggle');
+const navigationLinks = document.querySelector('#primary-navigation');
+
+if (navigationToggle && navigationLinks) {
+    function closeNavigation() {
+        navigationLinks.classList.remove('is-open');
+        navigationToggle.setAttribute('aria-expanded', 'false');
+        navigationToggle.setAttribute('aria-label', 'Open navigation menu');
+    }
+
+    navigationToggle.addEventListener('click', () => {
+        const isOpen = navigationToggle.getAttribute('aria-expanded') === 'true';
+        navigationToggle.setAttribute('aria-expanded', String(!isOpen));
+        navigationToggle.setAttribute(
+            'aria-label',
+            isOpen ? 'Open navigation menu' : 'Close navigation menu'
+        );
+        navigationLinks.classList.toggle('is-open', !isOpen);
+    });
+
+    navigationLinks.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+            closeNavigation();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeNavigation();
+        }
+    });
+}
+
+const teamFilter = document.querySelector('#team-filter');
+const matchCards = [...document.querySelectorAll('.match-card')];
+const noMatchesMessage = document.querySelector('#no-matches');
+const matchCardsContainer = document.querySelector('#match-cards');
+const viewButtons = document.querySelectorAll('[data-view]');
+
+if (teamFilter && matchCards.length && noMatchesMessage && matchCardsContainer) {
+    teamFilter.addEventListener('change', () => {
+        const team = teamFilter.value;
+        let visibleCount = 0;
+
+        matchCards.forEach((card) => {
+            const isVisible = team === 'all' || card.dataset.teams.split(' ').includes(team);
+            card.hidden = !isVisible;
+            visibleCount += Number(isVisible);
+        });
+
+        noMatchesMessage.hidden = visibleCount > 0;
+    });
+
+    viewButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const view = button.dataset.view;
+            matchCardsContainer.classList.toggle('is-list-view', view === 'list');
+            viewButtons.forEach((viewButton) => {
+                viewButton.setAttribute(
+                    'aria-pressed',
+                    String(viewButton === button)
+                );
+            });
+        });
+    });
+}
+
 document.addEventListener('click', (event) => {
     const bookLink = event.target.closest('a[href="#booking"]');
 

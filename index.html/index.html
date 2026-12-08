@@ -275,14 +275,22 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
     <!-- Navigation Bar -->
-    <nav>
+    <nav class="site-nav" aria-label="Main navigation">
         <h2>IPL TICKETS</h2>
-        <div>
+        <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+        >&#9776;</button>
+        <div class="nav-links" id="primary-navigation">
             <a href="#home">Home</a>
             <a href="#matches">Matches</a>
             <a href="#schedule">Schedule</a>
@@ -326,35 +334,61 @@
     <section id="schedule">
         <h2>Upcoming Match Schedule</h2>
 
-        <table>
-            <tr>
-                <th>Match</th>
-                <th>Teams</th>
-                <th>Venue</th>
-                <th>Action</th>
-            </tr>
+        <div class="schedule-controls">
+            <label for="team-filter">Filter by team</label>
+            <select id="team-filter">
+                <option value="all">All teams</option>
+                <option value="CSK">Chennai Super Kings</option>
+                <option value="MI">Mumbai Indians</option>
+                <option value="RCB">Royal Challengers Bengaluru</option>
+                <option value="KKR">Kolkata Knight Riders</option>
+            </select>
 
-            <tr>
-                <td>Match 1</td>
-                <td>CSK vs MI</td>
-                <td>Chennai</td>
-                <td><a class="btn" href="#booking">Book</a></td>
-            </tr>
+            <div class="view-toggle" role="group" aria-label="Match display style">
+                <button type="button" data-view="grid" aria-pressed="true">Grid view</button>
+                <button type="button" data-view="list" aria-pressed="false">List view</button>
+            </div>
+        </div>
 
-            <tr>
-                <td>Match 2</td>
-                <td>RCB vs KKR</td>
-                <td>Bengaluru</td>
-                <td><a class="btn" href="#booking">Book</a></td>
-            </tr>
+        <div class="match-cards" id="match-cards">
+            <article class="match-card" data-teams="CSK MI">
+                <p class="match-number">Match 1</p>
+                <h3>CSK vs MI</h3>
+                <p>Venue: Chennai</p>
+                <a class="btn" href="#booking">Book tickets</a>
+            </article>
+            <article class="match-card" data-teams="RCB KKR">
+                <p class="match-number">Match 2</p>
+                <h3>RCB vs KKR</h3>
+                <p>Venue: Bengaluru</p>
+                <a class="btn" href="#booking">Book tickets</a>
+            </article>
+            <article class="match-card" data-teams="MI RCB">
+                <p class="match-number">Match 3</p>
+                <h3>MI vs RCB</h3>
+                <p>Venue: Mumbai</p>
+                <a class="btn" href="#booking">Book tickets</a>
+            </article>
+        </div>
+        <p class="no-matches" id="no-matches" hidden>No matches found for this team.</p>
+    </section>
 
-            <tr>
-                <td>Match 3</td>
-                <td>MI vs RCB</td>
-                <td>Mumbai</td>
-                <td><a class="btn" href="#booking">Book</a></td>
-            </tr>
-        </table>
+    <section id="guidelines">
+        <h2>Booking Guidelines</h2>
+        <div class="guideline-cards">
+            <article class="guideline-card">
+                <h3>Choose your match</h3>
+                <p>Browse the schedule and select the match you want to attend.</p>
+            </article>
+            <article class="guideline-card">
+                <h3>Select your tickets</h3>
+                <p>Pick a stand category and choose a quantity from 1 to 10 tickets.</p>
+            </article>
+            <article class="guideline-card">
+                <h3>Review your summary</h3>
+                <p>Check your selection and the live total before continuing.</p>
+            </article>
+        </div>
     </section>
 
     <!-- Ticket Booking Form -->
